@@ -1,0 +1,31 @@
+# 两个固定的网页端点。端口占用时直接报错，不自动换端口。
+desktop:
+  host: 127.0.0.1
+  port: 8288
+hotspot:                  # 示例，按自己的热点 IPv4 和网段修改
+  host: 192.168.50.1
+  port: 8289
+  subnet: 192.168.50.0/24
+  upstream_timeout_s: 5
+display:
+  poll_ms: 500             # 状态与 JPEG 每轮各请求一次
+  replay_ms: 1600
+simulation:
+  directory: ../scout_mini_sim  # 相对于 Web 项目根目录
+  preferred_mission: null      # 可选，本地回放任务目录名
+  domain: 87
+  tick_ms: 100
+  stale_seconds: 2.0
+  trail_step_m: 0.06
+  trail_points: 1000
+  topics:
+    map: /map
+    camera: /camera/color/image_raw/compressed
+    path: /plan
+    odom: /odom
+    navigation: /navigate_to_pose
+  # 地图坐标系中的 x (m), y (m), yaw (rad)
+  goals:
+    A: [1.55, 3.25, 1.5707963268]
+    B: [1.55, -3.25, -1.5707963268]
+    home: [0.0, 0.0, 0.0]

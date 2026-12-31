@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scout Mini · 仿真控制台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23105cdb'/%3E%3Cpath fill='white' d='M7 17L32 8 22 33 18 21Z'/%3E%3C/svg%3E">
+<link href="/ui.css" rel="stylesheet"><script defer src="/ui.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><span data-i="arrow"></span>Scout Mini</div>
+<nav><a href="#live" data-i="monitor">实时监控</a><a href="#memory" data-i="layers">空间记忆</a><a href="#replay" data-i="replay">任务回放</a><a href="#system" data-i="activity">系统状态</a></nav>
+<a id="link" href="#system"><i></i><span>正在连接</span></a>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>实时监控</h1><span class="tag" id="mode">仿真环境</span><span class="place" data-i="pin">双房间实验室</span></div>
+<div id="notice" role="alert" hidden></div>
+<div id="mobileSwitch"><button data-i="map" class="active" aria-pressed="true">环境地图</button><button data-i="camera" aria-pressed="false">机器人视角</button></div>
+<div id="layout">
+<section class="card mapcard">
+<div class="bar"><h2 data-i="map">环境地图</h2><div class="tools">
+<button data-i="layers" id="layers" title="地图图层" aria-label="地图图层"></button>
+<button data-i="fit" id="fit" title="地图全屏" aria-label="地图全屏"></button>
+</div></div>
+<div class="mapbody">
+<canvas id="map" aria-label="实验室栅格地图，可拖动和滚轮缩放"></canvas>
+<div class="tools zoom"><button id="plus" title="放大" aria-label="放大">＋</button><button id="minus" title="缩小" aria-label="缩小">−</button><button data-i="focus" id="reset" aria-label="显示全图" title="显示全图"></button></div>
+<div class="options" hidden>
+<label><input type="checkbox" checked id="labels">区域名称</label>
+<label><input type="checkbox" checked id="objects">记忆物体</label>
+<label><input type="checkbox" checked id="track">行驶轨迹</label>
+<label><input type="checkbox" checked id="plan">规划路径</label>
+</div></div>
+<div id="coords"></div>
+</section>
+<div id="side">
+<section class="card camera">
+<div class="bar"><h2 data-i="camera" id="viewtitle">机器人视角</h2><div class="tools"><small id="feed">等待相机</small><button data-i="fit" id="full" aria-label="画面全屏" title="画面全屏"></button></div></div>
+<div id="photo"><div id="photoArea"><img id="frame" alt="机器人相机画面" hidden><b id="box" hidden></b></div><span id="blank">正在获取画面…</span></div>
+</section>
+<section class="card info">
+<div class="bar"><h2 data-i="steps" id="detail">导航进度</h2><span class="tag" id="badge">等待连接</span></div>
+<div id="progress"></div>
+</section>
+</div></div>
+<div class="card command" id="livecontrols" hidden>
+<div class="controltitle" data-i="arrow">仿真导航</div>
+<label for="dest">目标位置</label><select id="dest"><option value="B">会议室 B · 观察位</option><option value="A">实验室 A · 观察位</option><option value="home">走廊 · 原点</option></select>
+<button id="send" class="primary" data-i="arrow" disabled>开始导航</button>
+<button id="stop" class="stop" data-i="stop" disabled>取消导航</button>
+</div>
+<section class="card archive" id="archive" hidden>
+<div class="bar"><h2 data-i="replay">观察序列</h2><button class="primary" id="play" data-i="play">重新播放</button></div>
+<div id="thumbs"></div>
+</section>
+<section id="selector" class="card" hidden><div class="field"><label for="search">搜索记录</label><input id="search" placeholder="输入物体或任务关键词"><select id="survey" aria-label="巡视轮次"></select></div><div id="records"></div></section>
+<section id="system" class="card" hidden></section>
+<footer><span id="source"></span><span>Scout Mini · ROS 2 Humble</span></footer>
+</main>
+</body></html>

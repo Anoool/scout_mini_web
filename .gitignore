@@ -1,0 +1,39 @@
+# Only publish the reviewed example. Keep machine-specific settings local.
+*.yaml
+*.yml
+!config.example.yaml
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.local
+*.bak
+*~
+# Runtime / generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+output/
+*.log
+*.pid
+.pytest_cache/
+.playwright-cli/
+# Simulation and observation data
+data/
+maps/
+bags/
+*.pgm
+*.db3
+*.mcap
+*.sqlite*
+*.png
+*.jpg
+*.jpeg
+*.mp4
+.vscode/
+.idea/
+.DS_Store
